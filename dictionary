@@ -1,0 +1,123 @@
+66. 학생 점수 조회 (dict 인덱싱)
+
+scores = {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95}
+name = input()
+
+# 입력받은 학생의 점수를 출력
+print(scores.get(name))
+  
+
+67. 학생 N명 등록 (dict에 추가)
+
+# 한 줄씩 이름 점수 입력받아 딕셔너리에 저장
+n = int(input())
+stu_info = {}
+
+for _ in range(n):
+    name = input()
+    score = int(input())
+    stu_info[name] = score
+
+# 저장된 key:value 형식으로 출력
+for name, score in stu_info.items():
+    print(f"{name}: {score}")
+  
+
+68. 학생 점수 수정
+
+# 이름과 점수 입력받아 학생들의 점수 갱신하고
+scores = {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95}
+name = input()
+new_score = int(input())
+
+# 유효성 검사 : 이름이 있으면 해당 학생 점수 출력
+if name in scores:
+    scores[name] = new_score
+    print(f"{name}: {scores[name]}")
+else:
+    print(f"{name}: 존재하지 않는 학생입니다.")
+
+
+69. 학생 삭제
+
+scores = {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95}
+name = input()
+
+# 입력받은 학생 삭제
+scores.pop(name)
+
+# 남은 학생과 점수 출력
+for name, score in scores.items():
+    print(f"{name}: {score}")
+
+  
+70. 학생 명단 확인 (key in dict)
+
+scores = {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95}
+name = input()
+
+print("있음" if name in scores else "없음")
+
+
+71. get 메서드로 안전 조회
+# '.get(key, 기본값)` 은 키가 없을 때 KeyError 대신 기본값을 반환합니다.
+scores = {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95}
+name = input()
+
+# 입력받은 이름이 있으면 해당점수를 출력, 없는 학생이면 0을 출력
+print(scores.get(name, 0))
+
+
+
+72. 모든 학생 이름 출력 (keys 순회)
+
+# dict 의 키들을 공백 구분으로 출력하세요.
+data_sets = [
+    {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95},
+    {"A": 80, "B": 90, "C": 70},
+    {"혼자": 100},
+]
+t = int(input())
+scores = data_sets[t]
+
+# # 딕셔너리를 순회하며 모든 키 값을 출력
+# for key in scores.keys():
+#     print(key, end=" ") # 이렇게 쓰면 '윤서 지우 민준 서윤 도윤 ' 도윤 뒤에 공백이 출력됨
+
+# join을 사용하여 해결
+print(" ".join(scores.keys()))
+
+
+73. 점수 총합 (values 순회)
+  
+# values 의 합을 한 번에 구합니다.
+data_sets = [
+    {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95},
+    {"A": 80, "B": 90, "C": 70},
+    {"혼자": 100},
+]
+t = int(input())
+scores = data_sets[t]
+
+# value값들의 합을 출력
+print(sum(scores.values()))
+
+
+
+문제 74 / 학생 명단표 (items 순회)
+  
+# items() 로 (키, 값) 쌍을 받아 순회.
+data_sets = [
+    {"윤서": 85, "지우": 92, "민준": 65, "서윤": 78, "도윤": 95},
+    {"A": 80, "B": 90, "C": 70},
+    {"혼자": 100},
+]
+  
+t = int(input())
+scores = data_sets[t]
+
+# 학생 명단표의 각 항목을 이름:점수 형식으로 출력
+for name, score in scores.items():
+    print(f"{name}: {score}")
+
+  
